@@ -52,8 +52,8 @@ class Client {
         void setUsername(const std::string& username);
         void setBuffer(const std::string& buffer);
         void setReadBuffer(const char* buffer, size_t size);
-	bool hasCompleteLine() const;
-	std::string extractLine();
+	    bool hasCompleteLine() const;
+	    std::string extractLine();
         void setRegistered(bool registered);
         void setAuthenticated(bool authenticated);
         

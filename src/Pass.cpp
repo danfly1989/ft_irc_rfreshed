@@ -28,6 +28,11 @@ void Pass::execute(Client* client, std::vector<std::string> params)
 		_server.sendReply(client->getSocketFd(), "462: You may not reregister");
 		return;
 	}
+	if(params.empty())
+	{
+		_server.sendReply(client->getSocketFd(), "461: Not enough parameters");
+		return;
+	}
 	if(params[0] == _server.getPassword())
 	{
 		client->setAuthenticated(true);

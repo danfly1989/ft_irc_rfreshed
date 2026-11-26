@@ -55,6 +55,10 @@ void Server::sendReply(int client_fd, const std::string& message)
 
 void Server::processCommand(Client* client, const std::string& line)
 {
+	parser.invoke(client,line);
+	/*
+	//Deprecated code to show change from original functionality
+	//before being outsourced to parser.invoke()
 	std::istringstream iss(line);
 	std::string command;
 	iss >> command;
@@ -64,6 +68,7 @@ void Server::processCommand(Client* client, const std::string& line)
 		command[i] = std::toupper(command[i]);
 	if(command == "PASS")
 	{
+		
 		if(client->isAuthenticated())
 		{
 			sendReply(client->getSocketFd(), "462: You may not reregister");
@@ -77,7 +82,8 @@ void Server::processCommand(Client* client, const std::string& line)
 		{
 			sendReply(client->getSocketFd(), "464 : Password incorrect");
 		}
-	}}
+	}*/
+}
 
 //the bones of this entire thing
 void Server::run()
@@ -160,6 +166,24 @@ while(true)
 			delete it->second;
 			clients.erase(it);
 		}
+	}
+
+	/*Checking whether a nickname already exists within the server
+	is the responsibility of the server. Call needed by Nick command
+	command class*/
+	bool Server::isNicknameInUse(const std::string & nickname, const Client* excludeClient) const
+	{
+		for(std::map<int, Client*>::const_iterator it =clients.begin(); it != clients.end(); it++)
+		{
+			if(!it->second)
+				continue;
+			if(excludeClient && it->second == excludeClient)
+				continue;
+			if(it->second->getNickname() == nickname)
+				return true;
+		}
+		return false;
+
 	}
 
 	std::string Server::getPassword() const

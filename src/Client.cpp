@@ -72,4 +72,12 @@ void Client::setAuthenticated(bool authenticated)
 	is_authenticated = authenticated;
 }
 
+std::string Client::getNickname() const
+{
+	return nickname;
+}
 
+void Client::setNickname(const std::string& nick)
+{
+	nickname = nick;
+}
