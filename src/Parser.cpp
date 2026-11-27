@@ -45,40 +45,63 @@ Parser::~Parser()
 
 void	Parser::invoke(Client * client, const std::string & line)
 {
-	std::istringstream iss(line);
-	std::string word;
-	std::vector<std::string> tokens;
-	while(iss >> word)
-	{
-		tokens.push_back(word);
-	}
-	if(tokens.empty())
+	size_t pos = 0;
+	//skip spaces
+	while(pos < line.size() &&(line[pos] == ' '||line[pos]=='\t'))
+		++pos;
+	//cancel if increment has gone beyond line size
+	if(pos >= line.size())
 		return;
-	//commands are usually expected to be upper case
-	//not enforced by RFC but most common practice
-	//It also is more true to that 2000s IRC feel
+	//start incrementing from first valid character
+	size_t cmdStart = pos;
+	while(pos < line.size() && line[pos]!=' ' && line[pos] != '\t')
+		++pos;
+	//extract the substring to isolate the command
+	std::string rawCmd = line.substr(cmdStart, pos - cmdStart);
+	
+	//convert to upper case
 	std::string upper;
-	upper.resize(tokens[0].size());
-	std::transform(tokens[0].begin(), tokens[0].end(), upper.begin(), ::toupper);
+	upper.resize(rawCmd.size());
+	std::transform(rawCmd.begin(), rawCmd.end(), upper.begin(), ::toupper);
 
-//1. build params from tokens, with the command dropped
-//and erase on the first element will do it. 
-tokens.erase(tokens.begin());
+	// Parse remaining arguments into params; a leading ':' keeps the rest
+	// of the line (including spaces) as a single trailing parameter.
+	std::vector<std::string> params;
+	while(pos < line.size())
+	{
+		while(pos < line.size() && (line[pos] == ' ' || line[pos] == '\t'))
+			++pos;
+		if(pos >= line.size())
+			break;
+		if(line[pos] == ':')
+		{
+			params.push_back(line.substr(pos+1));
+			break;
+		}
+		size_t argStart = pos;
+		while(pos < line.size() && line[pos] != ' ' && line[pos] != '\t')
+			++pos;
+		params.push_back(line.substr(argStart, pos - argStart));
+	}
 
-std::map<std::string, Command*>::iterator it = _commands.find(upper);
-if(it == _commands.end())
-{
-	std::cout << "Incorrect command" << std::endl;
-}
-else
-{
-	Command* cmd = it->second;
+	//ensure command is valid and return relevant error if not
+	std::map<std::string, Command*>::iterator it = _commands.find(upper);
+	if(it == _commands.end())
+	{
+		std::cout << "Incorrect command" << std::endl;
+	}
+	else
+	{
+		Command* cmd = it->second;
+		if(!client)
+			return;
 	if(cmd->auth_required() && (!client || !client->isAuthenticated()))
 	{
 		_server.sendReply(client->getSocketFd(), "464 :Password required");
 		return;
 	}
-	cmd->execute(client,tokens);
+	//launches the valid command
+	cmd->execute(client,params);
 }
 
 
