@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 18:34:55 by daflynn           #+#    #+#             */
-/*   Updated: 2026/08/27 13:16:53 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/11/27 13:56:08 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,16 @@
 #include <algorithm>
 #include <cctype>
 #include <iostream>
+#include "Nick.hpp"
+#include "Server.hpp"
+#include "User.hpp"
 
 Parser::Parser(Server & server) : _server(server)
 {	
 	//initating the commands map
 	_commands["PASS"] = new Pass(false, _server);
+	_commands["NICK"] = new Nick(true, _server);
+	_commands["USER"] = new User(true, _server);
 }
 
 //naive attempt to loop over commands in destructor.
@@ -67,8 +72,13 @@ if(it == _commands.end())
 }
 else
 {
-	it->second->execute(client, tokens);
-
+	Command* cmd = it->second;
+	if(cmd->auth_required() && (!client || !client->isAuthenticated()))
+	{
+		_server.sendReply(client->getSocketFd(), "464 :Password required");
+		return;
+	}
+	cmd->execute(client,tokens);
 }
 
 

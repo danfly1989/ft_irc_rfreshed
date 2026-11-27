@@ -27,7 +27,7 @@ void Nick::execute(Client* client, std::vector<std::string> params)
 		return;
 	if(params.empty() || params[0].empty())
 	{
-		_server.sendReply(client->getSocketFd(), "431: No nickname given");
+		_server.sendReply(client->getSocketFd(), "431 :No nickname given");
 		return;
 	}
 
@@ -35,14 +35,21 @@ void Nick::execute(Client* client, std::vector<std::string> params)
 
 	if(_server.isNicknameInUse(newNick,client))
 	{
-		_server.sendReply(client->getSocketFd(), "433 " + newNick + " :Nickname is laready in use");
+		_server.sendReply(client->getSocketFd(), "433 " + newNick + " :Nickname is already in use");
 		return;
 	}
 
 	std::string oldNick = client->getNickname();
 	client->setNickname(newNick);
 	if(oldNick.empty())
-		_server.sendReply(client->getSocketFd(), "Nick set to " + newNick);
+		_server.sendReply(client->getSocketFd(), " Nick set to " + newNick);
 	else
 		_server.sendReply(client->getSocketFd(),":"+oldNick+ "Nick :" + newNick);
+
+	if(!client->isRegistered() && !client->getUsername().empty())
+	{
+		client->setRegistered(true);
+		_server.sendReply(client->getSocketFd(),"001 " + client->getNickname() + " :Wekcine ti the Internet Relay Network"
+	+client->getNickname() + "!" + client->getUsername()+"@"+client->getIpAddress());
+	}	
 }

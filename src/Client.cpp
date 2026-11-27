@@ -72,6 +72,7 @@ void Client::setAuthenticated(bool authenticated)
 	is_authenticated = authenticated;
 }
 
+//nickname
 std::string Client::getNickname() const
 {
 	return nickname;
@@ -80,4 +81,76 @@ std::string Client::getNickname() const
 void Client::setNickname(const std::string& nick)
 {
 	nickname = nick;
+}
+
+//ipAddress
+std::string Client::getIpAddress() const
+{
+	return ip_address;
+}
+
+//username
+std::string Client::getUsername() const
+{
+	return username;
+}
+
+void Client::setUsername(const std::string& user)
+{
+	username = user;	
+}
+
+//registration
+bool Client::isRegistered() const
+{
+	return is_registered;
+}
+
+void Client::setRegistered(bool registered)
+{
+	is_registered = registered;
+}
+
+//buffer
+void Client::setBuffer(const std::string& buf)
+{	
+	buffer = buf; 
+}
+
+char* Client::getReadBuffer()
+{
+	return read_buffer;
+}
+
+void Client::setReadBuffer(const char *buf, size_t size)
+{
+	size_t copySize = (size < BUFFER_SIZE) ? size : BUFFER_SIZE;
+	for(size_t i = 0; i < copySize; ++i)
+		read_buffer[i] = buf[i];
+}
+
+std::vector<std::string> Client::getChannels() const
+{
+	return channels;
+}
+
+void Client::addChannel(const std::string& channel)
+{
+	for (size_t i =0; i < channels.size(); ++i)
+	{
+		if(channels[i] == channel)
+			return;
+	}
+	channels.push_back(channel);
+}
+
+void Client::removeChannel(const std::string& channel){
+	for(size_t i = 0; i < channels.size(); ++i)
+	{
+		if(channels[i] == channel)
+		{
+			channels.erase(channels.begin() + i);
+			return;
+		}
+	}
 }
