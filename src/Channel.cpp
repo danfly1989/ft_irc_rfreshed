@@ -169,3 +169,20 @@ std::string Channel::getMode() const
             }
         }
     }
+
+    bool Channel::hasUser(const Client* client) const
+    {
+        if(!client)
+            return false;
+        for(size_t i = 0; i < users.size();++i)
+        {
+            if(users[i] == client)
+                return true;
+        }
+        return false;
+    }
+
+    bool Channel::isEmpty() const
+    {
+        return users.empty();
+    }

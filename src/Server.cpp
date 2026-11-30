@@ -11,6 +11,7 @@
 #include <arpa/inet.h>
 #include <sstream>
 #include <cctype>
+#include <map>
 
 //constructor
 Server::Server(int port, std::string password) : port(port), password(password), parser(*this)
@@ -189,4 +190,39 @@ while(true)
 	std::string Server::getPassword() const
 {
 	return this->password;
+}
+
+Channel* Server::getOrCreateChannel(const std::string& name)
+{
+	std::map<std::string, Channel*>::iterator it = channels.find(name);
+	if(it != channels.end())
+		return it->second;
+	Channel* created = new Channel(name);
+	channels[name] = created;
+	return created;
+}
+
+Channel* Server::joinChannel(Client& client, const std::string& rawname)
+{
+	if(rawname.empty())
+		return NULL;
+	Channel* channel = getOrCreateChannel(rawname);
+	if(!channel->hasUser(&client))
+	{
+		channel->addUser(&client);
+		client.addChannel(rawname);
+	}
+	return channel;
+}
+
+void Server::leaveChannel(Client& client, const std::string& name)
+{
+		if(name.empty())
+			return;
+		std::map<std::string, Channel*>::iterator it = channels.find(name);
+		if(it == channels.end())
+			return;
+		Channel* channel = it->second;
+		channel->removeUser(&client);
+		client.removeChannel(name);
 }

@@ -30,7 +30,7 @@ class Server {
         int                             master_fd;
 	std::vector<struct pollfd>	fds; 
         std::map<int, Client*>           clients;
-        std::map<std::string, Channel>  channels;
+        std::map<std::string, Channel*>  channels;
         Parser                          parser;
 
     public:
@@ -57,5 +57,14 @@ class Server {
         void processCommand(Client* client, const std::string& line);
         void sendReply(int client_fd, const std::string& reply);
         bool isNicknameInUse(const std::string & nickname, const Client* excludeClient = NULL) const;
+
+        //channels
+
+        Channel* joinChannel(Client& client, const std::string& rawname);
+        Channel* getOrCreateChannel(const std::string& name);
+        void leaveChannel(Client& client, const std::string& name);
+       
+
 };
+
 #endif

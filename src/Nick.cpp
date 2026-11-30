@@ -43,13 +43,15 @@ void Nick::execute(Client* client, std::vector<std::string> params)
 	client->setNickname(newNick);
 
 	if(oldNick.empty())
-		_server.sendReply(client->getSocketFd(), "Nick set to " + newNick);
+		_server.sendReply(client->getSocketFd(), "NOTICE :Nickname set to " + newNick);
 	else
 		_server.sendReply(client->getSocketFd(),":"+oldNick+ " Nick :" + newNick);
 
 	if(!client->isRegistered() && !client->getUsername().empty())
 	{
 		client->setRegistered(true);
+
+
 		_server.sendReply(client->getSocketFd(),"001 " + client->getNickname() + " :Welcome to the Internet Relay Network "
 	+client->getNickname() + "!" + client->getUsername()+"@"+client->getIpAddress());
 	}	

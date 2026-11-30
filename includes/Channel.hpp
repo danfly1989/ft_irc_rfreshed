@@ -61,6 +61,7 @@ class Channel {
         void removeUser(Client* user);
         void addOperator(Client* user);
         void removeOperator(Client* user);
-        
+        bool hasUser(const Client* client) const;
+        bool isEmpty() const;
 };
 #endif
