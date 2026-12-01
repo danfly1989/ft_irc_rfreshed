@@ -225,4 +225,25 @@ void Server::leaveChannel(Client& client, const std::string& name)
 		Channel* channel = it->second;
 		channel->removeUser(&client);
 		client.removeChannel(name);
+		//empty channels should not stick around
+		if(channel->isEmpty())
+		{
+			channels.erase(it);
+			delete channel;
+		}
+}
+
+void Server::tryRegister(Client & client)
+{
+			if(client.isRegistered())
+				return;
+			if(client.getUsername().empty())
+				return;
+			if(client.getNickname().empty())
+				return;
+			client.setRegistered(true);
+			std::string nick = client.getNickname();
+			std::string user = client.getUsername();
+			std::string host = client.getIpAddress();
+			sendReply(client.getSocketFd(), "001 " + nick + " :Welcome to the Internet Relay Network " + nick + "!" + user + "@" + host);
 }

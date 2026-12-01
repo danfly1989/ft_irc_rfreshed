@@ -63,6 +63,8 @@ class Server {
         Channel* joinChannel(Client& client, const std::string& rawname);
         Channel* getOrCreateChannel(const std::string& name);
         void leaveChannel(Client& client, const std::string& name);
+
+        void tryRegister(Client & client);
        
 
 };
