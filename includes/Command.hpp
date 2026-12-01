@@ -34,7 +34,7 @@ class Command{
 		virtual ~Command();
 
 		//the entire point of a command is to be executed => interface
-		virtual void	execute(Client*, std::vector<std::string>) = 0;
+		virtual void	execute(Client&, std::vector<std::string>) = 0;
 		bool	auth_required () const;
 
 };

@@ -54,7 +54,7 @@ void Server::sendReply(int client_fd, const std::string& message)
 	send(client_fd, msg.c_str(), msg.size(), 0);
 }
 
-void Server::processCommand(Client* client, const std::string& line)
+void Server::processCommand(Client & client, const std::string& line)
 {
 	parser.invoke(client,line);
 	/*
@@ -147,7 +147,7 @@ while(true)
 					while(client->hasCompleteLine())
 					{
 						std::string line = client->extractLine();
-						processCommand(client, line);}
+						processCommand(*client, line);}
 				}
 			}
 		}

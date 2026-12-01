@@ -27,8 +27,8 @@ class User : public Command
 		User(bool auth_required, Server& server);
 		virtual ~User();
 
-		virtual void execute(Client* client, std::vector<std::string> params);
+		virtual void execute(Client& client, std::vector<std::string> params);
 
-#endif
 
 };
+#endif

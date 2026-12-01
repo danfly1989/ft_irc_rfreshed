@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/07 15:33:46 by daflynn           #+#    #+#             */
-/*   Updated: 2026/08/07 16:15:44 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/01 13:32:19 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,26 +20,26 @@ Pass::Pass(bool auth_required, Server & server) : Command(auth_required, server)
 
 Pass::~Pass(){}
 
-void Pass::execute(Client* client, std::vector<std::string> params)
+void Pass::execute(Client & client, std::vector<std::string> params)
 {
 
-	if (client->isAuthenticated())
+	if (client.isAuthenticated())
 	{
-		_server.sendReply(client->getSocketFd(), "462 :You may not reregister");
+		_server.sendReply(client.getSocketFd(), "462 :You may not reregister");
 		return;
 	}
 	if(params.empty())
 	{
-		_server.sendReply(client->getSocketFd(), "461 PASS:Not enough parameters");
+		_server.sendReply(client.getSocketFd(), "461 PASS:Not enough parameters");
 		return;
 	}
 	if(params[0] == _server.getPassword())
 	{
-		client->setAuthenticated(true);
-		_server.sendReply(client->getSocketFd(), "NOTICE :Password accepted");
+		client.setAuthenticated(true);
+		_server.sendReply(client.getSocketFd(), "NOTICE :Password accepted");
 	}
 	else
 	{
-		_server.sendReply(client->getSocketFd(), "464 :Password incorrect");
+		_server.sendReply(client.getSocketFd(), "464 :Password incorrect");
 	}
 }

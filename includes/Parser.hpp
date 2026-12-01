@@ -31,7 +31,7 @@ class Parser{
 	public:
 		Parser(Server & server);
 		~Parser();
-		void invoke(Client * client, const std::string & line);
+		void invoke(Client & client, const std::string & line);
 
 };
 

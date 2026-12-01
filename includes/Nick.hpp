@@ -22,6 +22,6 @@ class Nick : public Command{
 		Nick(bool auth_required, Server & server);
 		~Nick();
 		
-		void execute(Client* client, std::vector<std::string> params);
+		void execute(Client& client, std::vector<std::string> params);
 };
 #endif

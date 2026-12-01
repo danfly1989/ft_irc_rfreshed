@@ -21,7 +21,7 @@ class Pass : public Command
 		Pass(bool auth_required, Server & server);
 		~Pass();
 
-	virtual void execute(Client*, std::vector<std::string>);
+	virtual void execute(Client&, std::vector<std::string>);
 	
 };
 

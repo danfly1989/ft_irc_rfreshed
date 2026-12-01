@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 18:34:55 by daflynn           #+#    #+#             */
-/*   Updated: 2026/11/27 13:56:08 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/01 13:33:28 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ Parser::~Parser()
 	_commands.clear();
 }
 
-void	Parser::invoke(Client * client, const std::string & line)
+void	Parser::invoke(Client & client, const std::string & line)
 {
 	size_t pos = 0;
 	//skip spaces
@@ -88,21 +88,19 @@ void	Parser::invoke(Client * client, const std::string & line)
 	std::map<std::string, Command*>::iterator it = _commands.find(upper);
 	if(it == _commands.end())
 	{
-		std::cout << "Incorrect command" << std::endl;
+		_server.sendReply(client.getSocketFd(),"421 "+ rawCmd + " :Unknown Command");
 	}
 	else
 	{
 		Command* cmd = it->second;
-		if(!client)
-			return;
-	if(cmd->auth_required() && (!client || !client->isAuthenticated()))
+	if(cmd->auth_required() && (!client.isAuthenticated()))
 	{
-		_server.sendReply(client->getSocketFd(), "464 :Password required");
+		_server.sendReply(client.getSocketFd(), "464 :Password required");
 		return;
 	}
 	//launches the valid command
 	cmd->execute(client,params);
-}
+	}//END OF ELSE BLOCK
 
 
 }

@@ -54,7 +54,7 @@ class Server {
         void removeClient(int fd);
         void addChannel(const std::string& name, const Channel& channel);
         void removeChannel(const std::string& name);
-        void processCommand(Client* client, const std::string& line);
+        void processCommand(Client& client, const std::string& line);
         void sendReply(int client_fd, const std::string& reply);
         bool isNicknameInUse(const std::string & nickname, const Client* excludeClient = NULL) const;
 
