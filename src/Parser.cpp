@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 18:34:55 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/01 13:33:28 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/02 17:15:12 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 #include "Nick.hpp"
 #include "Server.hpp"
 #include "User.hpp"
+#include "Join.hpp"
 
 Parser::Parser(Server & server) : _server(server)
 {	
@@ -27,6 +28,7 @@ Parser::Parser(Server & server) : _server(server)
 	_commands["PASS"] = new Pass(false, _server);
 	_commands["NICK"] = new Nick(true, _server);
 	_commands["USER"] = new User(true, _server);
+	_commands["JOIN"] = new Join(true, _server);
 }
 
 //naive attempt to loop over commands in destructor.
