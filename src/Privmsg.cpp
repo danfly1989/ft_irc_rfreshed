@@ -19,7 +19,9 @@
 Privmsg::Privmsg(bool auth_required, Server& server) : Command(auth_required, server){}
 
 Privmsg::~Privmsg()
-{}
+{
+
+}
 
 void Privmsg::execute(Client& client, std::vector<std::string> params)
 {
@@ -35,7 +37,7 @@ void Privmsg::execute(Client& client, std::vector<std::string> params)
 	if(params.size()<2 || params.empty())
 	{
 		_server.sendReply(client.getSocketFd(), "412 " + nick + " :No text to send");
-
+	}		
 	std::string prefix = ":" + client.getNickname() + "!" + client.getUsername() +"@" + client.getIpAddress();
 	std::string text = params[1];
 	std::stringstream ss(params[0]);
@@ -45,26 +47,26 @@ void Privmsg::execute(Client& client, std::vector<std::string> params)
 		if(target.empty())
 			continue;
 		std::string wireMsg = prefix + " PRIVMSG " + target + " :" + text;
-	if(target[0] == '#' || target[0] == '&')
-	{
-		Channel* ch = _server.getChannel(target);
-		if(!ch)
+		if(target[0] == '#' || target[0] == '&')
 		{
-			_server.sendReply(client.getSocketFd(), "403" + nick + " " + target + " :No such channel");
-			continue;
+			Channel* ch = _server.getChannel(target);
+			if(!ch)
+			{
+				_server.sendReply(client.getSocketFd(), "403" + nick + " " + target + " :No such channel");
+				continue;
+			}
+			_server.broadcastToChannel(target, wireMsg, &client);
 		}
-		_server.broadcastToChannel(target, wireMsg, &client);
-	}
-	else
-	{
-		Client* dest = _server.findClientByNick(target);
-		if(!dest)
+		else
 		{
-			_server.sendReply(client.getSocketFd(), "401 " + nick + " " + target + " :No such nick/channel");
-			continue;	
-		}
+			Client* dest = _server.findClientByNick(target);
+			if(!dest)
+			{
+				_server.sendReply(client.getSocketFd(), "401 " + nick + " " + target + " :No such nick/channel");
+				continue;	
+			}
 		_server.sendReply(dest->getSocketFd(), wireMsg);
-	}
-	}
+		}
 	}
 }
+
