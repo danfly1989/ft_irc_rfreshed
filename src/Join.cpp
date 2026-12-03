@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:59:34 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/02 17:12:16 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 12:45:52 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,9 @@ Join::~Join(){}
 			continue;
 		std::string prefix = ":" + client.getNickname() + "!" + client.getUsername()+"@"+client.getIpAddress();
 		std::string joinMsg = prefix + " Join :" + channelName;
-
+	
 		//Notify channel members (including the joining client)
 		//Iterate channel -> sers and call _server.sendREply(member->getSocketFD, joinMsg)
+		_server.broadcastToChannel(channelName, joinMsg);
 	}
 }

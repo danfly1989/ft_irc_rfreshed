@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:08:54 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/02 14:17:27 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 12:46:57 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,7 @@ void Part::execute(Client & client, std::vector<std::string> params)
 		std::string partMsg = prefix + " PART " + channelName + " :" + reason;
 
 	}
+	_server.broadcastToChannel(channelName, partMsg);
+	_server.leaveChannel(client, channelName);
 	_server.leaveChannel(client,channelName);
 }

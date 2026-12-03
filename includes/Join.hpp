@@ -6,9 +6,12 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:18:18 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/02 17:07:26 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 12:32:49 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#ifndef JOIN_HPP
+#define JOIN_HPP
 
 #include "Command.hpp"
 #include <vector>
@@ -28,3 +31,4 @@ class Join : public Command
 
 };
 
+#endif

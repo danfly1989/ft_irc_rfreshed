@@ -1,7 +1,8 @@
 NAME = ircserv
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I includes -g
-SRCS = src/Client.cpp src/Server.cpp src/Channel.cpp src/main.cpp src/Command.cpp src/Pass.cpp src/Parser.cpp src/Nick.cpp src/User.cpp src/Join.cpp
+SRCS = src/Client.cpp src/Server.cpp src/Channel.cpp src/main.cpp src/Command.cpp src/Pass.cpp src/Parser.cpp src/Nick.cpp src/User.cpp src/Join.cpp src/Privmsg.cpp
+
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)

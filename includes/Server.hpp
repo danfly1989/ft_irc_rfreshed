@@ -6,7 +6,7 @@
 /*   By: zwaschwi <zwaschwi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:15:24 by zwaschwi          #+#    #+#             */
-/*   Updated: 2026/08/07 16:18:26 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 13:18:57 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,15 @@ class Server {
         void sendReply(int client_fd, const std::string& reply);
         bool isNicknameInUse(const std::string & nickname, const Client* excludeClient = NULL) const;
 
-        //channels
 
+        //channels
         Channel* joinChannel(Client& client, const std::string& rawname);
         Channel* getOrCreateChannel(const std::string& name);
         void leaveChannel(Client& client, const std::string& name);
-
-        void tryRegister(Client & client);
-       
+	void tryRegister(Client & client);
+	void broadcastToChannel(const std::string& channelName, const std::string& message, const Client* excludeClient =NULL);
+Client*	findClientByNick(const std::string& nickname) const;
+Channel* getChannel(const std::string& channelName) const;
 
 };
 
