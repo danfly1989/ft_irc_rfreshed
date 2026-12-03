@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:39:51 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/03 16:22:14 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 18:27:52 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,6 @@ Privmsg::~Privmsg()
 void Privmsg::execute(Client& client, std::vector<std::string> params)
 {
 	std::string nick = client.getNickname().empty() ? "*" : client.getNickname();
-	std::cerr <<"Params.size() at this point: " << params.size() << std::endl;
-	std::cerr << "Params[0]: " << params[0] << std::endl;
-	std::cerr << "Params[1]: " << params[1] << std::endl;
 	if(params.empty() || params[0].empty())
 	{
 		_server.sendReply(client.getSocketFd(), "411 " + nick + " : No recipient given (PRIVMSG)");
@@ -37,6 +34,7 @@ void Privmsg::execute(Client& client, std::vector<std::string> params)
 	if(params.size()<2 || params.empty())
 	{
 		_server.sendReply(client.getSocketFd(), "412 " + nick + " :No text to send");
+		return;
 	}		
 	std::string prefix = ":" + client.getNickname() + "!" + client.getUsername() +"@" + client.getIpAddress();
 	std::string text = params[1];
