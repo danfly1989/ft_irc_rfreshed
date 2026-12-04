@@ -6,7 +6,7 @@
 /*   By: zwaschwi <zwaschwi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 16:41:24 by zwaschwi          #+#    #+#             */
-/*   Updated: 2026/06/25 15:06:02 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 19:03:56 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,6 +143,8 @@ std::string Channel::getMode() const
     
     void Channel::removeUser(Client* user)
     {
+	//remove in case user is operator first    
+	removeOperator(user);
         for(std::vector<Client*>::iterator i = this->users.begin(); i != this->users.end(); ++i)
         {
             if(*i == user)
@@ -185,4 +187,17 @@ std::string Channel::getMode() const
     bool Channel::isEmpty() const
     {
         return users.empty();
+    }
+
+    bool Channel::isOperator(const Client* client) const
+    {
+	    if(!client)
+		    return false;
+	    for(size_t i = 0; i < operators.size();++i)
+	    {
+	    	if(operators[i] == client)
+			return true;
+	    }
+	    return false;
+
     }

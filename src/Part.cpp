@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:08:54 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/03 18:41:58 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 18:47:01 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "Channel.hpp"
 #include <sstream>
 
-Part::Part(bool auth_required, Server & server) : Command(auth_required, server)
+Part::Part(bool auth_required, bool reg_required, Server & server) : Command(auth_required, reg_required, server)
 {}
 
 Part::~Part(){}
@@ -43,12 +43,12 @@ void Part::execute(Client & client, std::vector<std::string> params)
 		Channel* ch = _server.getChannel(channelName);
 		if(!ch)
 		{
-			_server.sendReply(client.getSocketFd(), "403" + client.getNickname() + " " + channelName + " :No such channel");
+			_server.sendReply(client.getSocketFd(), "403 " + client.getNickname() + " " + channelName + " :No such channel");
 			continue;
 		}
 		if(!ch->hasUser(&client))
                 {
-                        _server.sendReply(client.getSocketFd(), "422 " + client.getNickname() + " " + channelName + " :You're not on that channel");
+                        _server.sendReply(client.getSocketFd(), "442 " + client.getNickname() + " " + channelName + " :You're not on that channel");
                         continue;
                 }
 	//channelName updates on every iteration of std::getline, so partMsg

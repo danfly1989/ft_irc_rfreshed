@@ -23,7 +23,7 @@ class Client;
 class Join : public Command
 {
         public:
-                Join(bool auth_required, Server & server);
+                Join(bool auth_required, bool reg_required, Server & server);
                 ~Join();
 
                 virtual void    execute(Client& client, std::vector<std::string> params);

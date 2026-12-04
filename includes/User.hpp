@@ -24,7 +24,7 @@ class User : public Command
 		User(const User& other);
 		User & operator=(const User & other);
 	public:
-		User(bool auth_required, Server& server);
+		User(bool auth_required, bool reg_required, Server& server);
 		virtual ~User();
 
 		virtual void execute(Client& client, std::vector<std::string> params);

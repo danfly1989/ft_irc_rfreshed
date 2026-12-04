@@ -22,7 +22,7 @@ class Client;
 class Part : public Command
 {
 	public:
-		Part(bool auth_required, Server& server);
+		Part(bool auth_required, bool reg_required, Server& server);
 		~Part();
 
 		void execute(Client& client, std::vector<std::string> params);

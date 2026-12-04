@@ -23,7 +23,7 @@ class Client;
 class Privmsg : public Command
 {
 	public:
-		Privmsg(bool auth_required, Server& server);
+		Privmsg(bool auth_required,bool reg_required, Server& server);
 		~Privmsg();
 
 		void execute(Client& client, std::vector<std::string> params);

@@ -14,7 +14,7 @@
 #include "Client.hpp"
 #include "Server.hpp"
 
-Nick::Nick(bool auth_required, Server & server) : Command(auth_required, server)
+Nick::Nick(bool auth_required, bool reg_required, Server & server) : Command(auth_required, reg_required, server)
 {
 }
 

@@ -20,6 +20,7 @@ class Server;
 class Command{
 	private:
 		bool _auth_required;
+		bool _reg_required;
 	
 	protected:
 		Server& _server;
@@ -29,13 +30,14 @@ class Command{
 		//copy assignment is also useless in this context
 		//all commands should call Command from their
 		//respective init lists
-		Command(bool auth_required, Server& server);
+		Command(bool auth_required, bool reg_required, Server& server);
 		Command(Command const & obj);
 		virtual ~Command();
 
 		//the entire point of a command is to be executed => interface
 		virtual void	execute(Client&, std::vector<std::string>) = 0;
 		bool	auth_required () const;
+		bool	reg_required() const;
 
 };
 

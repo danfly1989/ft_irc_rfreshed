@@ -13,7 +13,7 @@
 #include "User.hpp"
 #include "Server.hpp"
 
-User::User(bool auth_required, Server & server) : Command(auth_required, server){}
+User::User(bool auth_required, bool reg_required, Server & server) : Command(auth_required, reg_required, server){}
 
 User::~User(){}
 

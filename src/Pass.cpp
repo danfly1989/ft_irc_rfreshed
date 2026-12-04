@@ -14,7 +14,7 @@
 #include "Command.hpp"
 #include "Server.hpp"
 
-Pass::Pass(bool auth_required, Server & server) : Command(auth_required, server){
+Pass::Pass(bool auth_required, bool reg_required, Server & server) : Command(auth_required, reg_required, server){
 	
 }
 

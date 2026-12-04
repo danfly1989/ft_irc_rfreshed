@@ -19,7 +19,7 @@
 
 class Nick : public Command{
 	public:
-		Nick(bool auth_required, Server & server);
+		Nick(bool auth_required, bool reg_required, Server & server);
 		~Nick();
 		
 		void execute(Client& client, std::vector<std::string> params);

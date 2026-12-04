@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 13:39:51 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/03 18:27:52 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 18:47:51 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include "Channel.hpp"
 #include <sstream>
 
-Privmsg::Privmsg(bool auth_required, Server& server) : Command(auth_required, server){}
+Privmsg::Privmsg(bool auth_required, bool reg_required, Server& server) : Command(auth_required, reg_required, server){}
 
 Privmsg::~Privmsg()
 {
@@ -50,7 +50,7 @@ void Privmsg::execute(Client& client, std::vector<std::string> params)
 			Channel* ch = _server.getChannel(target);
 			if(!ch)
 			{
-				_server.sendReply(client.getSocketFd(), "403" + nick + " " + target + " :No such channel");
+				_server.sendReply(client.getSocketFd(), "403 " + nick + " " + target + " :No such channel");
 				continue;
 			}
 			_server.broadcastToChannel(target, wireMsg, &client);

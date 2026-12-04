@@ -6,7 +6,7 @@
 /*   By: daflynn <daflynn@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 18:34:55 by daflynn           #+#    #+#             */
-/*   Updated: 2026/12/03 16:10:59 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 19:30:34 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,15 +22,19 @@
 #include "User.hpp"
 #include "Join.hpp"
 #include "Privmsg.hpp"
+#include "Part.hpp"
+#include "Kick.hpp"
 
 Parser::Parser(Server & server) : _server(server)
 {	
 	//initating the commands map
-	_commands["PASS"] = new Pass(false, _server);
-	_commands["NICK"] = new Nick(true, _server);
-	_commands["USER"] = new User(true, _server);
-	_commands["JOIN"] = new Join(true, _server);
-	_commands["PRIVMSG"] = new Privmsg(true, _server);
+	_commands["PASS"] = new Pass(false, false, _server);
+	_commands["NICK"] = new Nick(true, false, _server);
+	_commands["USER"] = new User(true, false, _server);
+	_commands["JOIN"] = new Join(true, true, _server);
+	_commands["PRIVMSG"] = new Privmsg(true, true, _server);
+	_commands["PART"] = new Part(true, true, _server); 
+	_commands["KICK"] = new Kick(true, true, _server);
 }
 
 //naive attempt to loop over commands in destructor.
@@ -97,13 +101,19 @@ void	Parser::invoke(Client & client, const std::string & line)
 	else
 	{
 		Command* cmd = it->second;
-	if(cmd->auth_required() && (!client.isAuthenticated()))
-	{
-		_server.sendReply(client.getSocketFd(), "464 :Password required");
-		return;
-	}
-	//launches the valid command
-	cmd->execute(client,params);
+		if(cmd->auth_required() && (!client.isAuthenticated()))
+		{
+			_server.sendReply(client.getSocketFd(), "464 :Password required");
+			return;
+		}
+		if(cmd->reg_required() && !client.isRegistered())
+		{
+			std::string nick = client.getNickname().empty() ? "*" : client.getNickname();
+			_server.sendReply(client.getSocketFd(), "451 " + nick + " :You have not registered");
+			return;
+		}
+		//launches the valid command
+		cmd->execute(client,params);
 	}//END OF ELSE BLOCK
 
 

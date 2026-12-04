@@ -12,7 +12,7 @@
 
 #include "Command.hpp"
 
-Command::Command(bool auth_required, Server & server) : _auth_required(auth_required), _server(server)
+Command::Command(bool auth_required, bool reg_required,  Server & server) : _auth_required(auth_required), _reg_required(reg_required), _server(server)
 {
 	
 }
@@ -31,4 +31,9 @@ Command::~Command()
 bool Command::auth_required () const
 {
 	return this->_auth_required;
+}
+
+bool Command::reg_required() const
+{
+	return this-> _reg_required;
 }

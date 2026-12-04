@@ -45,7 +45,27 @@ Server::Server(int port, std::string password) : port(port), password(password),
 }
 
 //destructor
-Server::~Server(){}
+Server::~Server()
+{
+	//free all cient objects and close
+	for(std::map<int, Client*>::iterator it = clients.begin();it!=clients.end();it++)
+	{
+		if(it->first>=0)
+			close(it->first);
+		delete it->second;
+	}
+	clients.clear();
+	//free all channel objects
+	for(std::map<std::string, Channel*>::iterator it = channels.begin();it!=channels.end();it++)
+	{
+		delete it->second;
+	}
+	channels.clear();
+
+	//close listening socket
+	if(master_fd >= 0)
+		close(master_fd);
+}
 
 //functions
 void Server::sendReply(int client_fd, const std::string& message)
@@ -131,7 +151,9 @@ while(true)
 				{
 					std::cout << "Client fd=" << fds[i].fd << " disconnected" <<std::endl;
 					removeClient(fds[i].fd);
-					close(fds[i].fd);
+					//original close removed because
+					//remove client already calls it
+					//close(fds[i].fd);
 					fds.erase(fds.begin() + i);
 					--i;
 				}	
@@ -233,11 +255,16 @@ Channel* Server::joinChannel(Client& client, const std::string& rawname)
 {
 	if(rawname.empty())
 		return NULL;
+	bool isNewChannel = (channels.find(rawname) == channels.end());
 	Channel* channel = getOrCreateChannel(rawname);
 	if(!channel->hasUser(&client))
 	{
 		channel->addUser(&client);
 		client.addChannel(rawname);
+		//if the user created the channel
+		//they should be operator by default
+		if(isNewChannel)
+			channel->addOperator(&client);
 	}
 	return channel;
 }

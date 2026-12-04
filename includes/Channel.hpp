@@ -6,7 +6,7 @@
 /*   By: zwaschwi <zwaschwi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/24 15:26:59 by zwaschwi          #+#    #+#             */
-/*   Updated: 2026/06/25 15:05:11 by daflynn          ###   ########.fr       */
+/*   Updated: 2026/12/03 18:59:09 by daflynn          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,6 @@ class Channel {
         void removeOperator(Client* user);
         bool hasUser(const Client* client) const;
         bool isEmpty() const;
+	bool isOperator(const Client * client) const;
 };
 #endif
